@@ -11,24 +11,36 @@ interface ShortsFormulaLines {
 const MAX_GATE_CHARS = 280;
 const PURE_ASCII_PATTERN = /^[\x0A\x20-\x7E]+$/;
 const REQUIRED_BEATS: readonly string[] = [
-  "0-2s",
+  "30s",
+  "0-2s[Shot+VO+Loop]",
+  "wallet",
   "06:00",
   "02:00",
   "03:30",
   "05:00",
   "Cap:",
-  "Ep+:",
+  "Rehook:",
+  "2s cut",
+  "-14LUFS",
+];
+const BANNED_JARGON: readonly string[] = [
+  "=muted",
+  "[RH1]",
+  "[RH2]",
+  "Ep+",
+  "Y62%",
+  "CapCut(cap",
 ];
 
-// Gen-3 champion formula (280 pure ASCII bytes; verified across two-order pairwise judge runs)
+// Round-2 undefeated Gen-3.0 Apex champion X1 (280 pure ASCII bytes; zero cryptic jargon)
 const FORMULA_LINES: ShortsFormulaLines = {
   hookLock:
-    '<=60s 0-2s:06:00 alarm,+4tETH bal;"My AI farmed overnight-what cost 1tETH?"',
-  captionLock: "Cap:1-word white Anton Y62%,#FFD400 verbs/nums=muted",
+    '30s 0-2s[Shot+VO+Loop]:06:00 alarm,wallet +4tETH;"My AI farmed 5-what cost 1?"',
+  captionLock: "Cap:1-word white Anton center,gold verbs/nums cue stakes",
   retentionMap:
-    '2s 02:00 swap;8s[RH1]03:30 stake;13s 05:00 mint;18s[RH2]gas bug;24s 4tETH,"Mainnet?"->0s',
+    '2s 02:00 swap;8s Rehook:03:30 stake;14s 05:00 mint;19s Rehook:gas bug;25s 4tETH,"Mainnet?"->0s',
   stackAndSeries:
-    "Flux9:16,ElevenLabs1.1x,CapCut(cap,2s,-14LUFS)|Ep+:06:00,cap,Q",
+    "Flux9:16,ElevenLabs1.1x,CapCut pop,2s cut,-14LUFS",
 };
 
 function renderFormula(lines: ShortsFormulaLines): string {
@@ -63,6 +75,11 @@ function assertValidGateArtifact(text: string): void {
   for (const token of REQUIRED_BEATS) {
     if (!text.includes(token)) {
       throw new Error(`Rubric violation: missing required beat token "${token}"`);
+    }
+  }
+  for (const jargon of BANNED_JARGON) {
+    if (text.includes(jargon)) {
+      throw new Error(`Clarity violation: banned shorthand "${jargon}" detected`);
     }
   }
 }
